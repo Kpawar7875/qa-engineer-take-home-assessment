@@ -476,41 +476,102 @@ This makes the HFC condition unreachable in the normal visible form flow. The su
 I would report these as schema defects and request clarification before changing the source data.
 
 ## 8. Part 3 â QA Process and AI Integration
-
 ### First 30-day QA plan
 
-| Timeline | Activities |
-|---|---|
-| Days 1â7 | Understand application architecture, business flows, survey schema, and existing defects |
-| Days 8â14 | Prepare test strategy, test scenarios, test data, entry/exit criteria, and device coverage |
-| Days 15â21 | Build API and UI automation, validate offline sync, skip logic, and HFC behaviour |
-| Days 22â30 | Integrate automation into CI/CD, conduct regression testing, analyze defects, and prepare release reports |
+| Timeline | Activities | Deliverables |
+|---|---|---|
+| Days 1-7 | Understand application architecture, business requirements, user roles, survey workflows, JSON schema, offline storage, synchronization, and existing defects. | Application understanding document, risk list, initial test scenarios. |
+| Days 8-14 | Prepare test strategy, test cases, test data, device coverage, entry/exit criteria, and test environment. Review API contracts and database design. | Test plan, test cases, test data, test environment checklist. |
+| Days 15-21 | Execute functional, API, UI, offline-sync, dynamic-form, skip-logic, and HFC testing. Develop and execute Playwright automation. | Automation scripts, execution reports, defect reports. |
+| Days 22-30 | Perform regression, negative, compatibility, performance, and exploratory testing. Integrate automation into CI/CD and prepare release quality reports. | Regression report, defect summary, automation execution report, release recommendation. |
+
+### QA Entry Criteria
+
+- Requirements and acceptance criteria are available.
+- Test environment and application build are accessible.
+- API endpoints and test accounts are available.
+- Test data and expected results are prepared.
+- Critical dependencies are identified.
+
+### QA Exit Criteria
+
+- All planned critical test cases are executed.
+- No open blocker or critical defects remain.
+- High-priority defects are resolved or formally accepted.
+- Regression testing is completed successfully.
+- Test execution and defect reports are shared.
+- Release risks are communicated to stakeholders.
 
 ### AI-assisted testing
 
-I would use AI to accelerate test design, schema analysis, edge-case identification, and failure investigation.
+I would use AI as a supporting tool to improve test coverage, analyze complex survey schemas, identify edge cases, and investigate failures.
 
-Example prompt:
+AI would assist test engineers, but final test scenarios, expected results, and defect decisions would be reviewed and validated by QA.
 
-```text
-Analyze this survey JSON schema.
+#### Example 1: AI-based test case generation
 
-Identify:
-1. All mandatory questions.
-2. Visibility and skip-logic conditions.
-3. Validation rules.
-4. HFC conditions and actions.
-5. Missing or contradictory configurations.
-6. Positive, negative, and boundary test cases.
+Input: Provide the Student Interests & Hobbies survey JSON schema to an AI tool.
 
-Generate test cases with:
-Test ID, Preconditions, Test Steps,
-Test Data, Expected Result, and Priority.
-```
+Prompt:
 
-AI-generated test cases would be reviewed against the actual requirements before being added to the regression suite.
+"Analyze this survey JSON schema and generate positive, negative, boundary, and edge-case test scenarios.
 
-I would not upload real student data, credentials, or other sensitive information to an unapproved AI service.
+Focus on:
+1. Required field validation.
+2. Dropdown and radio button options.
+3. Conditional visibility and skip logic.
+4. Invalid and missing responses.
+5. Dynamic question rendering.
+6. Form submission and data persistence.
+
+For every test case, provide test case ID, scenario, test data, expected result, and priority."
+
+Expected benefit:
+- Faster test case preparation.
+- Better negative and boundary coverage.
+- Identification of missing test scenarios.
+
+#### Example 2: AI-based schema validation
+
+I would ask AI to review the survey JSON schema and identify:
+
+- Missing or invalid question IDs.
+- Incorrect visibility conditions.
+- Invalid validation rules.
+- Contradictory HFC conditions.
+- Missing mandatory fields.
+- Invalid dropdown options.
+
+Example finding:
+
+In the Student Wellbeing Short Survey:
+- q_3 (Sleep hours) is visible when q_2 (Slept well) = No.
+- However, the sample HFC rule checks q_2 = Yes AND q_3 < 6.
+
+This creates a logical inconsistency because q_3 is hidden when q_2 = Yes.
+
+I would report this as a schema issue and request clarification from the product or development team before changing the expected behavior.
+
+#### Example 3: AI-assisted automation
+
+AI can help:
+- Generate Playwright test scenarios from requirements.
+- Suggest reliable locators.
+- Identify possible missing assertions.
+- Explain TypeScript errors.
+- Analyze failed test logs.
+- Suggest additional regression scenarios.
+
+All AI-generated code would be reviewed, executed, and validated before merging.
+
+#### Responsible use of AI
+
+- Never share production credentials or sensitive personal data.
+- Use anonymized test data.
+- Verify AI-generated test cases against approved requirements.
+- Do not accept AI-generated expected results without validation.
+- Keep human QA review as the final decision-making step.
+
 
 ## 9. Part 4 â UX Testing: Training Video Hub
 
