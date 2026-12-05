@@ -475,7 +475,7 @@ This makes the HFC condition unreachable in the normal visible form flow. The su
 
 I would report these as schema defects and request clarification before changing the source data.
 
-## 8. Part 3 â QA Process and AI Integration
+## 8. Part 3 - QA Process and AI Integration
 ### First 30-day QA plan
 
 | Timeline | Activities | Deliverables |
@@ -573,7 +573,7 @@ All AI-generated code would be reviewed, executed, and validated before merging.
 - Keep human QA review as the final decision-making step.
 
 
-## 9. Part 4 â UX Testing: Training Video Hub
+## 9. Part 4: Training Video Hub - UX Evaluation
 
 The Training Video Hub must support users with limited reading skills and budget Android devices.
 
