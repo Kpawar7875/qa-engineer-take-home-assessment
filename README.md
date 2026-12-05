@@ -1,11 +1,9 @@
 # QA Engineer Take-Home Assessment
 
 ## 1. Project Overview
-
 This repository contains a QA automation demonstration for an offline-first Android data collection application and a dynamic Survey Builder.
 
 The assessment focuses on:
-
 - Offline survey creation and synchronization
 - Duplicate record prevention
 - Dynamic survey forms and skip logic
@@ -15,6 +13,18 @@ The assessment focuses on:
 - QA planning, AI-assisted testing, and user experience
 
 **Primary automation tools:** Playwright, TypeScript, and Node.js.
+## Test Documentation
+
+The following test plans and test cases are included in this repository:
+
+| Document | Description |
+|---|---|
+| [Offline Sync Test Cases](test-plans/offline-sync-test-cases.md) | Duplicate IDs, offline sync, retries and data integrity |
+| [Dynamic Form Test Cases](test-plans/dynamic-form-test-cases.md) | Dynamic JSON forms and skip logic |
+| [HFC Engine Test Cases](test-plans/hfc-engine-test-cases.md) | Cross-question validation and re-ask behaviour |
+| [Android Offline Performance Test Plan](test-plans/android-offline-performance-test-plan.md) | Room DB, WorkManager, network and performance testing |
+| [UX Training Hub Checklist](test-plans/ux-training-hub-checklist.md) | Usability and accessibility risks |
+
 
 ## 2. Technology Stack
 
