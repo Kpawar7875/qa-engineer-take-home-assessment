@@ -1,0 +1,37 @@
+
+{
+  "surveyData": {
+    "title": "Student Interests & Hobbies",
+    "sections": [
+      {
+        "sectionId": "sec_2",
+        "title": "Hobbies",
+        "questions": [
+          {
+            "questionId": "q_3",
+            "questionText": "Do you have a hobby?",
+            "inputType": "Dropdown",
+            "options": ["Yes", "No"],
+            "isRequired": true,
+            "visibilityLogic": {
+              "enabled": false
+            }
+          },
+          {
+            "questionId": "q_4",
+            "questionText": "What is your hobby? (If Yes)",
+            "inputType": "Text",
+            "options": [],
+            "isRequired": false,
+            "visibilityLogic": {
+              "enabled": true,
+              "targetQuestion": "q_3",
+              "condition": "equals",
+              "value": "Yes"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
