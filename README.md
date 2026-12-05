@@ -42,34 +42,37 @@ The following test plans and test cases are included in this repository:
 
 ## 3. Project Structure
 
+## 3. Project Structure
+
 ```text
 QA_Engineer_Assessment/
-â
-âââ api-tests/
-â   âââ sync-survey.spec.ts
-â
-âââ web-tests/
-â   âââ fixtures/
-â   â   âââ sample-survey.json
-â   âââ dynamic-skip-logic.spec.ts
-â   âââ hfc-validation.spec.ts
-â
-âââ test-data/
-âââ test-plans/
-â   âââ offline-sync-test-cases.md
-â   âââ dynamic-form-test-cases.md
-â   âââ hfc-engine-test-cases.md
-â   âââ android-offline-performance-test-plan.md
-â   âââ ux-training-hub-checklist.md
-âââ test-results/
-âââ playwright-report/
-â
-âââ package.json
-âââ package-lock.json
-âââ playwright.config.ts
-âââ tsconfig.json
-âââ README.md
-```
+│
+├── api-tests/
+│   └── sync-survey.spec.ts
+│
+├── web-tests/
+│   ├── fixtures/
+│   │   └── sample-survey.json
+│   ├── dynamic-skip-logic.spec.ts
+│   └── hfc-validation.spec.ts
+│
+├── test-data/
+├── test-plans/
+│   ├── offline-sync-test-cases.md
+│   ├── dynamic-form-test-cases.md
+│   ├── hfc-engine-test-cases.md
+│   ├── android-offline-performance-test-plan.md
+│   └── ux-training-hub-checklist.md
+│
+├── test-results/
+├── playwright-report/
+│
+├── package.json
+├── package-lock.json
+├── playwright.config.ts
+├── tsconfig.json
+├── README.md
+└── .gitignore
 
 ## 4. Environment Setup
 
